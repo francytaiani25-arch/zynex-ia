@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zynex IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="auth-modal" class="modal">
+    <div class="modal-card auth-card">
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Accedi</button>
+        <button id="tab-register" class="auth-tab" type="button">Registrati</button>
+      </div>
+
+      <div id="login-view">
+        <h3>Accedi al tuo account</h3>
+        <label for="login-saved-select">Account salvati su questo dispositivo</label>
+        <select id="login-saved-select">
+          <option value="">-- Seleziona un account registrato --</option>
+        </select>
+
+        <label for="login-user">Nome utente</label>
+        <input id="login-user" type="text" placeholder="Inserisci nome utente" autocomplete="username" />
+
+        <label for="login-pass">Password</label>
+        <input id="login-pass" type="password" placeholder="Inserisci password" autocomplete="current-password" />
+
+        <div id="login-error" class="error-text"></div>
+        <button id="login-submit" class="gold-btn full-btn" type="button">Entra</button>
+      </div>
+
+      <div id="register-view" class="hidden">
+        <h3>Crea un nuovo account</h3>
+        <label for="reg-user">Nome utente</label>
+        <input id="reg-user" type="text" placeholder="Scegli un nome utente" autocomplete="username" />
+
+        <label for="reg-pass">Password</label>
+        <input id="reg-pass" type="password" placeholder="Scegli una password" autocomplete="new-password" />
+
+        <div id="reg-error" class="error-text"></div>
+        <button id="reg-submit" class="gold-btn full-btn" type="button">Crea account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Impostazioni</h3>
+      <label for="set-lang">Lingua</label>
+      <select id="set-lang">
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+
+      <label for="set-avatar">Foto profilo</label>
+      <input id="set-avatar" type="file" accept="image/*" />
+
+      <label for="set-model">Modello Ollama locale</label>
+      <input id="set-model" type="text" placeholder="es. llava oppure llama3.1:8b" />
+
+      <label for="set-ollama-url">Endpoint Ollama</label>
+      <input id="set-ollama-url" type="text" placeholder="http://127.0.0.1:11434" />
+
+      <div class="modal-actions">
+        <button id="close-settings" class="ghost-btn" type="button">Annulla</button>
+        <button id="save-settings" class="gold-btn" type="button">Salva impostazioni</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-title">Zynex IA</div>
+      </div>
+
+      <button id="new-chat-btn" class="gold-btn full-btn" type="button">+ Nuova chat</button>
+
+      <div class="sidebar-section-label">CHAT PRECEDENTI</div>
+      <div id="chat-list" class="chat-list"></div>
+
+      <div class="sidebar-footer">
+        <div class="profile-wrap">
+          <img id="user-avatar-img" class="avatar hidden" alt="Avatar" />
+          <button id="user-badge" class="user-badge-btn" type="button">Utente</button>
+          <div id="user-dropdown" class="dropdown-menu up hidden">
+            <button id="logout-btn" type="button">ESCI</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mode-controls">
+          <select id="mode-select" aria-label="Modalità">
+            <option value="studio">Studio</option>
+            <option value="kitchen">Cucina</option>
+            <option value="dev">App &amp; Siti Web</option>
+            <option value="general">Aiuto Generale</option>
+            <option value="images">Creazione Immagini</option>
+          </select>
+
+          <select id="submode-select" class="hidden" aria-label="Livello di studio">
+            <option value="">-- Seleziona livello --</option>
+            <option value="Studio scuole medie">Studio scuole medie</option>
+            <option value="Studio scuole superiori">Studio scuole superiori</option>
+            <option value="Studio universitario">Studio universitario</option>
+          </select>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="fullscreen-btn" class="icon-btn" type="button" title="Schermo intero (F11)">⛶</button>
+          <button id="open-settings-btn" class="icon-btn" type="button" title="Impostazioni">⚙</button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages"></section>
+
+      <footer class="composer-wrap">
+        <div id="attachment-bar" class="attachment-bar hidden">
+          <div class="attach-chip">
+            <img id="attachment-preview" class="attach-thumb" alt="Anteprima allegato" />
+            <button id="remove-attachment-btn" type="button" class="attach-remove-btn" title="Rimuovi allegato">×</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <input id="image-input" type="file" accept="image/*" class="hidden" />
+          <button id="attach-img-btn" class="ghost-btn" type="button">Foto</button>
+          <button id="mic-btn" class="ghost-btn" type="button">Microfono</button>
+          <input id="prompt-input" type="text" placeholder="Scrivi qui oppure usa il microfono..." />
+          <button id="send-btn" class="gold-btn" type="button">Invia</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
